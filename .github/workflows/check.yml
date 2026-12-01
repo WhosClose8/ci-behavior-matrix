@@ -1,0 +1,25 @@
+name: matrix
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review, converted_to_draft]
+concurrency:
+  group: matrix-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+jobs:
+  work:
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          if [ -f fail.txt ]; then exit 1; fi
+          if [ -f slow.txt ]; then sleep 240; fi
+  skipme:
+    if: ${{ false }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: echo never
+  verdict:
+    needs: [work]
+    if: ${{ always() }}
+    runs-on: ubuntu-latest
+    steps:
+      - run: '[ "${{ needs.work.result }}" = success ]'
