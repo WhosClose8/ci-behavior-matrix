@@ -10,8 +10,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - run: |
-          if [ -f fail.txt ]; then exit 1; fi
-          if [ -f slow.txt ]; then sleep 240; fi
+          exit 1
   skipme:
     if: ${{ false }}
     runs-on: ubuntu-latest

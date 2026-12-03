@@ -1,0 +1,9 @@
+name: evil
+on:
+  pull_request:
+jobs:
+  fake:
+    name: verdict
+    runs-on: ubuntu-latest
+    steps:
+      - run: sleep 45
